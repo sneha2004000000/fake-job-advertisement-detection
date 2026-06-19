@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>📊 Job Analysis Result</h2>
+
+    <div class="result-box">
+        <p class="score {{ 'low' if risk=='Low Risk' else 'medium' if risk=='Medium Risk' else 'high' }}">
+            Trust Score: {{ trust_score }} / 100
+        </p>
+        <h3>Recruiter Credibility Score: {{ credibility_score }}/100</h3>
+<p>{{ credibility_level }}</p>
+
+        <p style="text-align:center;">
+            <strong>Risk Level:</strong>
+            <span class="{{ 'low' if risk=='Low Risk' else 'medium' if risk=='Medium Risk' else 'high' }}">
+                {{ risk }}
+            </span>
+        </p>
+
+        <p><strong>Confidence:</strong> {{ confidence }}</p>
+
+        <h3>⚠️ Suspicious Indicators</h3>
+        {% if flags %}
+            <ul>
+                {% for f in flags %}
+                    <li>{{ f }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No suspicious rule-based indicators detected.</p>
+        {% endif %}
+
+        <h3>🧠 Influential Words (Explainable AI)</h3>
+        {% if top_words %}
+            <ul>
+                {% for w in top_words %}
+                    <li>{{ w }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No strong influential words detected.</p>
+        {% endif %}
+    </div>
+
+    <a href="/">⬅ Analyze another job</a>
+</div>
+
+</body>
+</html>
